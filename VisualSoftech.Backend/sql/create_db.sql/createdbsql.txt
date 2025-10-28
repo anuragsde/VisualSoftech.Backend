@@ -1,0 +1,44 @@
+﻿CREATE DATABASE VisualSoftechDB;
+GO
+USE VisualSoftechDB;
+GO
+
+CREATE TABLE [State] (
+    [Id] INT IDENTITY(1,1) PRIMARY KEY,
+    [Name] NVARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE [User] (
+    [UserId] INT IDENTITY(1,1) PRIMARY KEY,
+    [Username] NVARCHAR(100) NOT NULL,
+    [PasswordHash] NVARCHAR(500) NOT NULL,
+    [Role] NVARCHAR(50) NULL
+);
+GO
+
+CREATE TABLE [Student_Master] (
+    [StudentId] INT IDENTITY(1,1) PRIMARY KEY,
+    [Name] NVARCHAR(200) NOT NULL,
+    [Age] INT NOT NULL,
+    [Address] NVARCHAR(MAX) NULL,
+    [StateId] INT NOT NULL,
+    [Phone] NVARCHAR(20) NOT NULL,
+    [PhotoPath] NVARCHAR(500) NULL,
+    [CreatedAt] DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_Student_State FOREIGN KEY (StateId) REFERENCES [State](Id)
+);
+GO
+
+CREATE TABLE [Student_Detail] (
+    [DetailId] INT IDENTITY(1,1) PRIMARY KEY,
+    [StudentId] INT NOT NULL,
+    [SubjectName] NVARCHAR(200) NOT NULL,
+    CONSTRAINT FK_Detail_Student FOREIGN KEY (StudentId) REFERENCES Student_Master(StudentId) ON DELETE CASCADE
+);
+GO
+
+-- Seed sample data
+INSERT INTO [State] ([Name]) VALUES ('Madhya Pradesh'),('Uttar Pradesh'),('Maharashtra');
+INSERT INTO [User] ([Username], [PasswordHash], [Role]) VALUES ('admin','admin123','Admin');
+GO
